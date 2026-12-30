@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Organize sua escala 24/72 e registre horas extras em uma agenda pessoal.">
+  <title>Plantão Digital</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">24<span>/</span>72</span><div><strong>Plantão Digital</strong><small>Gestão de escalas pessoais</small></div></div>
+    <span class="top-note"><span class="online-dot"></span> Dados neste dispositivo</span>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="hero-copy"><p class="eyebrow">MINHA AGENDA</p><h1>Organize seus<br>plantões.</h1><p>Planeje seus dias de trabalho e descanso, acompanhe horas e mantenha sua rotina sob controle.</p></div>
+      <form id="reference-form" class="reference-form">
+        <label for="reference-date">Data de um plantão conhecido</label>
+        <p>Use qualquer dia em que iniciou um plantão de 24 horas.</p>
+        <div class="reference-input"><input id="reference-date" type="date" required><button class="primary" type="submit">Atualizar escala</button></div>
+        <span id="reference-status" class="form-feedback" role="status"></span>
+      </form>
+    </div>
+    <div class="section-heading"><h2>Resumo do mês</h2><p id="summary-month"></p></div>
+    <section aria-label="Resumo do mês" class="stats">
+      <div class="stat"><span class="stat-icon blue">P</span><div><p>Plantões iniciados</p><strong id="shift-count">0</strong><small>Escala 24/72</small></div></div>
+      <div class="stat"><span class="stat-icon green">F</span><div><p>Dias sem início de plantão</p><strong id="rest-count">0</strong><small>No mês selecionado</small></div></div>
+      <div class="stat"><span class="stat-icon violet">H</span><div><p>Horas de plantões</p><strong id="regular-hours">0 h</strong><small>Por plantões iniciados</small></div></div>
+      <div class="stat"><span class="stat-icon orange">+</span><div><p>Horas extras</p><strong id="extra-hours">0 h</strong><small>Registradas no mês</small></div></div>
+    </section>
+    <div class="workspace">
+      <section class="panel calendar-panel" aria-label="Calendário de plantões">
+        <div class="panel-title"><div><h2 id="month-title">Calendário</h2><p>Selecione uma data para registrar horas extras.</p></div><div class="month-nav"><button id="previous-month" class="icon-btn" type="button" aria-label="Mês anterior">‹</button><button id="current-month" class="secondary" type="button">Hoje</button><button id="next-month" class="icon-btn" type="button" aria-label="Próximo mês">›</button></div></div>
+        <div class="legend"><span><i class="legend-dot shift-dot"></i> Início de plantão</span><span><i class="legend-dot rest-dot"></i> Sem início</span><span><i class="legend-dot extra-dot"></i> Hora extra</span></div>
+        <div class="calendar-weekdays" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </section>
+      <section class="panel extras-panel" aria-label="Registro de horas extras">
+        <div class="panel-title"><div><h2>Horas extras</h2><p>Controle suas horas adicionais.</p></div></div>
+        <form id="extra-form" class="extra-form">
+          <label for="extra-date">Data</label><input id="extra-date" type="date" required>
+          <label for="extra-value">Quantidade de horas</label><input id="extra-value" type="number" min="0.25" max="24" step="0.25" placeholder="Ex.: 4,5" required>
+          <label for="extra-note">Descrição <span class="optional">(opcional)</span></label><input id="extra-note" type="text" maxlength="80" placeholder="Ex.: Jornada adicional">
+          <button class="primary full" type="submit">Adicionar registro</button><span id="extra-status" class="form-feedback" role="status"></span>
+        </form>
+        <div class="records-header"><h3>Registros do mês</h3><button id="export-csv" class="text-button" type="button">Exportar CSV</button></div>
+        <div id="extra-list" class="extra-list"></div>
+      </section>
+    </div>
+    <footer><p>Projeto acadêmico • Escala pessoal 24/72</p><p>Simulação para organização individual, sem vínculo com sistemas oficiais.</p></footer>
+  </main>
+  <script src="schedule.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
